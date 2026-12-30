@@ -89,4 +89,4 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 ## 11. Attribution & AI Disclosure
 
 - **Author / Maintainer**: 洪浩淼 (Hong Haomiao) (`dumbjack`)
-- **AI Disclosure**: This Lean 4 formalization was developed by 洪浩淼 (Hong Haomiao) with AI assistance (Gemini).
+- Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.

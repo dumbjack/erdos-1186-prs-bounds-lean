@@ -1,38 +1,92 @@
-schema_version: "0.4"
-name: erdos-1186-prs-bounds-lean
-title: "Parrilo–Robertson–Saracino Bounds for Monochromatic 3-Term Arithmetic Progressions (Erdős Problem 1186)"
-description: "Complete, axiom-clean Lean 4 formalization of the Parrilo–Robertson–Saracino (2008) asymptotic bounds 1675/32768 ≤ δ₃ ≤ 117/2192 for the minimum density of monochromatic 3-term arithmetic progressions in 2-colorings of {1, …, n}."
-license: Apache-2.0
-authors:
-  - name: "洪浩淼 (Hong Haomiao)"
-    github: dumbjack
-    role: "Author / Maintainer"
-ai_disclosure: "This Lean 4 formalization was developed by 洪浩淼 (Hong Haomiao) with AI assistance (Gemini)."
-repository: "https://github.com/dumbjack/erdos-1186-prs-bounds-lean"
-toolchain: "leanprover/lean4:v4.36.0"
-dependencies:
-  mathlib: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-upstream:
-  repository: "google-deepmind/formal-conjectures"
-  file: "FormalConjectures/ErdosProblems/1186.lean"
-  alignment: "EXACT"
-references:
-  - title: "On the asymptotic minimum number of monochromatic 3-term arithmetic progressions"
-    authors: "Pablo A. Parrilo, Aaron Robertson, Dan Saracino"
-    venue: "Journal of Combinatorial Theory, Series A 115 (2008), 185–192"
-    url: "https://arxiv.org/abs/math/0609532"
-theorems:
-  - name: "Erdos1186.erdos_1186.variants.prs_bounds"
-    statement: "1675 / 32768 ≤ δ 3 ∧ δ 3 ≤ 117 / 2192"
-    status: "proved"
-    alignment: "EXACT"
-    axioms:
-      - propext
-      - Classical.choice
-      - Quot.sound
-verification:
-  comparator_config: "comparator.json"
-  sorry_free: true
-  admit_free: true
-  native_decide_free: true
-  custom_axioms: false
+version: v0.4
+project:
+  name: "Parrilo-Robertson-Saracino Bounds for Monochromatic 3-Term Arithmetic Progressions (Erdős Problem 1186)"
+  description: >-
+    A self-contained Lean 4 formalization of the Parrilo, Robertson, and
+    Saracino (2008) asymptotic bounds 1675/32768 ≤ δ₃ ≤ 117/2192 for the
+    minimum density of monochromatic 3-term arithmetic progressions in
+    2-colorings of {1, ..., n}.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 11B25
+  - 05D10
+sources:
+- title: "On the asymptotic minimum number of monochromatic 3-term arithmetic progressions"
+  authors:
+  - Pablo A. Parrilo
+  - Aaron Robertson
+  - Dan Saracino
+  location: "Journal of Combinatorial Theory, Series A 115 (2008), pp. 185-192; arXiv:math/0609532"
+  type: paper
+  relationship: formalizes
+  note: >-
+    Proves both the lower bound 1675/32768 ≤ δ₃ (via a 128-block
+    discretization, centro-symmetric split into 64×64 blocks M+ and M- with
+    diagonally dominant integer Cholesky PSD certificates verified purely in
+    the Lean 4 kernel without native_decide, and an exact 64q² boundary
+    mismatch bound) and the upper bound δ₃ ≤ 117/2192 (via an explicit
+    12-segment coloring of period weight W = 548 and exact doubled strip-area
+    summation equal to 128232).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1186.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/9e65053d426dfe6967822a57e05a82ccb234c328/FormalConjectures/ErdosProblems/1186.lean
+  type: other
+  relationship: adapts
+  note: >-
+    Source of verbatim target statement Erdos1186.erdos_1186.variants.prs_bounds
+    and definitions monoCount, minMonoCount, δ.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9e65053d426dfe6967822a57e05a82ccb234c328/FormalConjectures/ErdosProblems/1186.lean
+  relationship: adapts
+  note: >-
+    Adapted Erdos1186.erdos_1186.variants.prs_bounds verbatim from upstream
+    commit 9e65053d426dfe6967822a57e05a82ccb234c328.
+status:
+  scope: >-
+    Lean 4 formalization by Gemini Neon of
+    Erdos1186.erdos_1186.variants.prs_bounds from
+    google-deepmind/formal-conjectures (0 sorry in Solution.lean;
+    Challenge.lean intentionally retains the sorry placeholder for comparator
+    statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: >-
+    Hong Haomiao directed the project, established the research selection
+    criteria, coordinated the AI-assisted workflow, and maintains the
+    repository. Gemini Neon generated and refined the Lean formalization and
+    assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: >-
+    Mechanically checked via Lake build, standalone lean -o re-compilation,
+    axiom checks, and two-way upstream/pp.all alignment checks. No independent
+    human review of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos1186
+  statements:
+  - name: erdos_1186.variants.prs_bounds
+    status: exact
+    note: >-
+      Statement and definitions (monoCount, minMonoCount, δ) match
+      FormalConjectures/ErdosProblems/1186.lean verbatim.
