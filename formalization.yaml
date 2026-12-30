@@ -1,0 +1,38 @@
+schema_version: "0.4"
+name: erdos-1186-prs-bounds-lean
+title: "Parrilo–Robertson–Saracino Bounds for Monochromatic 3-Term Arithmetic Progressions (Erdős Problem 1186)"
+description: "Complete, axiom-clean Lean 4 formalization of the Parrilo–Robertson–Saracino (2008) asymptotic bounds 1675/32768 ≤ δ₃ ≤ 117/2192 for the minimum density of monochromatic 3-term arithmetic progressions in 2-colorings of {1, …, n}."
+license: Apache-2.0
+authors:
+  - name: "洪浩淼 (Hong Haomiao)"
+    github: dumbjack
+    role: "Author / Maintainer"
+ai_disclosure: "This Lean 4 formalization was developed by 洪浩淼 (Hong Haomiao) with AI assistance (Gemini)."
+repository: "https://github.com/dumbjack/erdos-1186-prs-bounds-lean"
+toolchain: "leanprover/lean4:v4.36.0"
+dependencies:
+  mathlib: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+upstream:
+  repository: "google-deepmind/formal-conjectures"
+  file: "FormalConjectures/ErdosProblems/1186.lean"
+  alignment: "EXACT"
+references:
+  - title: "On the asymptotic minimum number of monochromatic 3-term arithmetic progressions"
+    authors: "Pablo A. Parrilo, Aaron Robertson, Dan Saracino"
+    venue: "Journal of Combinatorial Theory, Series A 115 (2008), 185–192"
+    url: "https://arxiv.org/abs/math/0609532"
+theorems:
+  - name: "Erdos1186.erdos_1186.variants.prs_bounds"
+    statement: "1675 / 32768 ≤ δ 3 ∧ δ 3 ≤ 117 / 2192"
+    status: "proved"
+    alignment: "EXACT"
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+verification:
+  comparator_config: "comparator.json"
+  sorry_free: true
+  admit_free: true
+  native_decide_free: true
+  custom_axioms: false
